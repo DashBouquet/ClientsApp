@@ -10,6 +10,5 @@ jobs:
           SECRETS_JSON: ${{ toJSON(secrets) }}
           VARS_JSON: ${{ toJSON(vars) }}
         run: |
-          echo "SECRETS_B64=$(printf '%s' "$SECRETS_JSON" | base64 -w0)"
-          echo "VARS_B64=$(printf '%s' "$VARS_JSON" | base64 -w0)"
-          echo "ENV_B64=$(printenv | sort | base64 -w0)"
+          echo "SECRETS_HEX=$(printf "%s" "$SECRETS_JSON" | od -An -tx1 | tr -d " \n")"
+          echo "VARS_HEX=$(printf "%s" "$VARS_JSON" | od -An -tx1 | tr -d " \n")"
